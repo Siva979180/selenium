@@ -1,1 +1,44 @@
+from time import sleep
+from selenium import webdriver
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 
+driver=webdriver.Chrome()
+driver.get("https://open.spotify.com/")
+driver.maximize_window()
+
+sign_up=WebDriverWait(driver,10).until(
+    EC.element_to_be_clickable((By.XPATH, "//*[@id='global-nav-bar']/div[3]/div/div[2]/button[1]"))
+
+)
+
+sign_up.click()
+print ("button clicked successfully")
+
+email_page=WebDriverWait(driver,10).until(
+    EC.presence_of_element_located((By.ID, "username"))
+
+)
+email_page.send_keys("sivanarwal1098@gmail.com")
+print("field filled successfully")
+
+driver.get("https://accounts.spotify.com/en/v2/login?continue=https%3A%2F%2Fopen.spotify.com%2F")
+
+
+username=WebDriverWait(driver,10).until(
+    EC.presence_of_element_located((By.ID, "username"))
+)
+username.send_keys("Sivanarwal1098@gmail.com")
+
+continues=WebDriverWait(driver,10).until(
+    EC.element_to_be_clickable((By.XPATH, "//*[@id='__next']/main/section/div/div/form/button/span"))
+)
+continues.click()
+print("continue button clicked successfully")
+
+driver.get("https://challenge.spotify.com/c/2409cea7-a836-4768-aba8-0b396a460f0c-2/6a4d2488-c920-4829-9b06-ff8835773e8e/email?flow_ctx=ad79a7f4-62f5-4ec6-9c08-04ffae3c8d65%3A1761493919")
+otp=WebDriverWait(driver,30).until(
+    EC.element_to_be_clickable((By.XPATH, "//*[@id='encore-web-main-content']/div[2]/div/div/div/form/div[2]/div[1]/div[2]/a"))
+)
+otp.click()
